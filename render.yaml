@@ -1,0 +1,15 @@
+# Render: Sezan SMP sitesi
+services:
+  - type: web
+    name: sezan-smp
+    runtime: static
+    staticPublishPath: .
+    routes:
+      # Kayit / giris istekleri sunucudaki SezanWeb eklentisine gider
+      - type: rewrite
+        source: /api/*
+        destination: http://91.197.6.134:42889/api/*
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache

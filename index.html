@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sezan SMP</title>
+<meta name="description" content="Sezan SMP: SMP, Skyblock ve Spawner modlarıyla Türk Minecraft sunucusu. Kayıt ol, aynı şifreyle oyuna gir.">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(font/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-181, U+186-18A, U+18E-194, U+196-1A1, U+1A4-1A5, U+1A9, U+1AC-1B9, U+1C0-1F5, U+1F8-21B, U+21E-220, U+222-223, U+226-233, U+237, U+23A-23E, U+241-24F, U+251, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+265-266, U+268-26C, U+26F, U+272, U+275, U+27D-27E, U+283, U+288-28C, U+292, U+294-295, U+298, U+29D, U+2B0, U+2B7, U+2B9-2BA, U+2BC, U+2BE-2C0, U+2C7-2CC, U+2D7, U+2DD, U+2EE, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1D7D, U+1DBB, U+1E00-1E95, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113, U+2C60-2C66, U+2C6D, U+2C72-2C73, U+A726-A727, U+A740-A741, U+A789-A78D, U+A7A8-A7AA, U+A7AD-A7AE, U+A7B2-A7B9}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(font/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400;font-display:swap;src:url(font/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-style:normal;font-weight:500;font-display:swap;src:url(font/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-style:normal;font-weight:700;font-display:swap;src:url(font/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400;font-display:swap;src:url(font/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:Rubik;font-style:normal;font-weight:500;font-display:swap;src:url(font/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:Rubik;font-style:normal;font-weight:700;font-display:swap;src:url(font/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+:root{
+  --taş:#1c1822;        /* siyahtaş */
+  --taş-koyu:#131017;
+  --taş-açık:#2a2431;
+  --altın:#f5b81c;      /* duvardaki altın bloklar */
+  --altın-koyu:#9a6a00;
+  --kuvars:#efeae1;     /* zemindeki kuvars */
+  --soluk:#a79fae;
+  --kırmızı:#e8453c;
+  --yeşil:#5fd068;
+  --r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--taş);color:var(--kuvars);font:400 17px/1.6 Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--altın);outline-offset:3px;border-radius:4px}
+.kap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.02;margin:0}
+h2{font-size:clamp(40px,6vw,64px)}
+h3{font-size:30px}
+p{margin:0 0 1em}
+
+/* ---------- üst menü ---------- */
+.menu{position:sticky;top:0;z-index:20;background:rgba(19,16,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid #2e2836}
+.menu .kap{display:flex;align-items:center;gap:28px;height:68px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,sans-serif;font-size:24px;letter-spacing:.02em}
+.marka img{width:40px;height:40px}
+.marka span{color:var(--altın)}
+.menu nav{display:flex;gap:22px;margin-left:auto}
+.menu nav a{text-decoration:none;color:var(--soluk);font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.menu nav a:hover{color:var(--kuvars)}
+.menu nav a.aktif{color:var(--kuvars);border-color:var(--altın)}
+.hesap-btn{display:flex;gap:10px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;
+  padding:11px 20px;border-radius:var(--r);background:var(--altın);color:#1b1300;box-shadow:0 4px 0 var(--altın-koyu);transition:transform .08s,box-shadow .08s}
+.dugme:hover{filter:brightness(1.06)}
+.dugme:active{transform:translateY(3px);box-shadow:0 1px 0 var(--altın-koyu)}
+.dugme.ikincil{background:var(--taş-açık);color:var(--kuvars);box-shadow:0 4px 0 #0d0b10}
+.dugme.ikincil:active{box-shadow:0 1px 0 #0d0b10}
+.dugme[disabled]{opacity:.6;cursor:wait}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--kuvars);font-size:28px;cursor:pointer}
+
+/* ---------- sayfalar ---------- */
+.sayfa{display:none}
+.sayfa.acik{display:block}
+
+/* ---------- ana sayfa: kahraman ---------- */
+.hero{position:relative;min-height:calc(100vh - 68px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/lobi.jpg) center 35%/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(19,16,23,.97) 0%,rgba(19,16,23,.86) 42%,rgba(19,16,23,.35) 100%),linear-gradient(0deg,var(--taş) 0%,transparent 30%)}
+.hero .kap{width:100%;padding-top:48px;padding-bottom:72px}
+.blok-yazi{font-family:Anton,sans-serif;font-size:clamp(96px,17vw,230px);line-height:.86;color:var(--altın);margin:0 0 4px;
+  /* duvardaki altın bloklar gibi basamaklı derinlik */
+  text-shadow:2px 2px 0 #d99a0b,4px 4px 0 #c48807,6px 6px 0 #a87204,8px 8px 0 #8c5e02,10px 10px 0 #6f4a00,12px 12px 0 #533700,14px 14px 30px rgba(0,0,0,.55)}
+.alt-yazi{font-family:Anton,sans-serif;font-size:clamp(54px,8vw,104px);line-height:1;color:var(--kuvars);margin:0 0 26px;
+  text-shadow:2px 2px 0 #b9b3a9,4px 4px 0 #8c867c,6px 6px 0 #5f5a52,8px 8px 20px rgba(0,0,0,.5)}
+.hero p.giris{max-width:520px;font-size:19px;color:#d8d2dc;margin-bottom:30px}
+.bilet{display:inline-flex;align-items:stretch;border:2px solid var(--altın);border-radius:10px;background:rgba(19,16,23,.8);overflow:hidden;max-width:100%}
+.bilet .bilgi{padding:14px 20px}
+.bilet small{display:block;color:var(--altın);font-weight:700;font-size:13px;letter-spacing:.04em}
+.bilet strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.bilet button{border:0;border-left:2px dashed rgba(245,184,28,.5);background:var(--altın);color:#1b1300;font:700 15px Rubik,sans-serif;padding:0 22px;cursor:pointer;min-width:118px}
+.bilet button:hover{filter:brightness(1.06)}
+.durum{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--soluk);font-size:15px}
+.nokta{width:10px;height:10px;border-radius:50%;background:#6b6472}
+.nokta.acik{background:var(--yeşil);box-shadow:0 0 0 0 rgba(95,208,104,.6);animation:nabiz 2s infinite}
+@keyframes nabiz{70%{box-shadow:0 0 0 10px rgba(95,208,104,0)}100%{box-shadow:0 0 0 0 rgba(95,208,104,0)}}
+.hero .eylem{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- modlar ---------- */
+.bolum{padding:96px 0}
+.bolum-bas{max-width:640px;margin-bottom:40px}
+.bolum-bas p{color:var(--soluk);font-size:18px;margin-top:14px}
+.modlar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.mod{position:relative;border-radius:10px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:var(--taş-koyu)}
+.mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mod::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,16,23,.96) 8%,rgba(19,16,23,.2) 62%,transparent)}
+.mod .yazi{position:relative;z-index:1;padding:26px}
+.mod h3{font-size:44px;margin-bottom:8px}
+.mod p{color:#d8d2dc;margin:0 0 12px;font-size:16px}
+.mod ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.mod li{font-size:13px;font-weight:500;background:rgba(239,234,225,.1);border:1px solid rgba(239,234,225,.18);padding:4px 10px;border-radius:99px}
+.mod.smp h3{color:#ffa63a}.mod.sky h3{color:#6ea6ff}.mod.spw h3{color:#ff6a5f}
+
+/* ---------- adımlar ---------- */
+.adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:adim}
+.adim{background:var(--taş-açık);border-radius:10px;padding:28px;border-top:4px solid var(--altın)}
+.adim::before{counter-increment:adim;content:counter(adim);font-family:Anton,sans-serif;font-size:56px;line-height:1;color:var(--altın);display:block;margin-bottom:12px}
+.adim h3{font-size:26px;margin-bottom:10px}
+.adim p{color:#cfc8d4;font-size:16px;margin:0}
+.adim code,.kod{font-family:Rubik,sans-serif;font-weight:700;background:var(--taş-koyu);color:var(--altın);padding:2px 8px;border-radius:4px;white-space:nowrap}
+
+/* ---------- form ---------- */
+.form-sayfa{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1fr 1fr}
+.form-gorsel{background:url(img/skylobi.jpg) center/cover;position:relative}
+.form-gorsel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,var(--taş))}
+.form-alan{display:flex;align-items:center;padding:48px 24px}
+.form-kutu{width:100%;max-width:420px;margin:0 auto}
+.sekmeler{display:flex;gap:6px;background:var(--taş-koyu);padding:5px;border-radius:9px;margin-bottom:28px}
+.sekmeler button{flex:1;border:0;background:none;color:var(--soluk);font:700 15px Rubik,sans-serif;padding:11px;border-radius:6px;cursor:pointer}
+.sekmeler button.aktif{background:var(--taş-açık);color:var(--kuvars)}
+.form-kutu h2{font-size:48px;margin-bottom:8px}
+.form-kutu .aciklama{color:var(--soluk);margin-bottom:26px}
+label{display:block;font-weight:500;font-size:15px;margin:0 0 7px}
+input{width:100%;font:500 17px Rubik,sans-serif;color:var(--kuvars);background:var(--taş-koyu);border:2px solid #362f3f;border-radius:var(--r);padding:13px 14px;margin-bottom:6px}
+input:focus{outline:none;border-color:var(--altın)}
+.ipucu{font-size:13px;color:var(--soluk);margin:0 0 18px}
+.form-kutu .dugme{width:100%;padding:14px;font-size:16px;margin-top:6px}
+.mesaj{display:none;padding:12px 14px;border-radius:var(--r);font-size:15px;margin-top:16px}
+.mesaj.hata{display:block;background:rgba(232,69,60,.12);border:1px solid rgba(232,69,60,.5);color:#ffb3ad}
+.mesaj.tamam{display:block;background:rgba(95,208,104,.1);border:1px solid rgba(95,208,104,.45);color:#b9f0bd}
+.tuzak{position:absolute;left:-9999px}
+
+/* ---------- hesabım ---------- */
+.hesap-ust{display:flex;align-items:center;gap:22px;margin-bottom:36px}
+.hesap-ust img{width:96px;height:96px;image-rendering:pixelated;border-radius:10px;background:var(--taş-açık)}
+.hesap-ust h2{font-size:56px}
+.hesap-ust p{color:var(--soluk);margin:4px 0 0}
+.iki-sutun{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--taş-açık);border-radius:10px;padding:28px}
+.panel h3{margin-bottom:16px}
+
+/* ---------- kurallar / vip ---------- */
+.kural-liste{list-style:none;padding:0;margin:0;counter-reset:k;max-width:760px}
+.kural-liste li{counter-increment:k;display:grid;grid-template-columns:56px 1fr;gap:6px 14px;padding:20px 0;border-bottom:1px solid #322b3a}
+.kural-liste li::before{content:counter(k);grid-row:span 2;font-family:Anton,sans-serif;font-size:36px;color:var(--altın);line-height:1}
+.kural-liste strong{font-size:19px}
+.kural-liste span{color:var(--soluk)}
+.vip{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.vip-kart{border-radius:14px;padding:34px;background:linear-gradient(160deg,#3a2a12,#1c1822 70%);border:2px solid var(--altın);position:relative;overflow:hidden}
+.vip-kart .rozet{font-family:Anton,sans-serif;font-size:72px;color:var(--altın);line-height:1;text-shadow:3px 3px 0 #8c5e02}
+.vip-kart ul{list-style:none;padding:0;margin:22px 0 0}
+.vip-kart li{padding:10px 0 10px 34px;position:relative;border-top:1px solid rgba(245,184,28,.18)}
+.vip-kart li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:14px;background:var(--altın);box-shadow:3px 3px 0 #8c5e02}
+
+footer{border-top:1px solid #2e2836;padding:36px 0;color:var(--soluk);font-size:14px}
+footer .kap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.bildirim{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--kuvars);color:#1b1300;font-weight:700;padding:12px 20px;border-radius:8px;transition:transform .25s;z-index:50}
+.bildirim.goster{transform:translate(-50%,0)}
+
+/* ---------- mobil ---------- */
+@media (max-width:900px){
+  .burger{display:block}
+  .menu nav,.hesap-btn{display:none}
+  .menu.acik .kap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:16px}
+  .menu.acik nav{display:flex;flex-direction:column;width:100%;gap:4px;margin:0}
+  .menu.acik .hesap-btn{display:flex;width:100%}
+  .modlar,.adimlar,.iki-sutun,.vip{grid-template-columns:1fr}
+  .mod{min-height:340px}
+  .form-sayfa{grid-template-columns:1fr}
+  .form-gorsel{display:none}
+  .bilet{flex-direction:column}
+  .bilet button{border-left:0;border-top:2px dashed rgba(245,184,28,.5);padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="menu" id="menu">
+  <div class="kap">
+    <a class="marka" href="#/" aria-label="Sezan SMP ana sayfa"><img src="img/logo.png" alt=""> SEZAN <span>SMP</span></a>
+    <button class="burger" aria-label="Menüyü aç" onclick="document.getElementById('menu').classList.toggle('acik')">☰</button>
+    <nav aria-label="Ana menü">
+      <a href="#/" data-r="/">Ana sayfa</a>
+      <a href="#/nasil" data-r="/nasil">Nasıl girilir?</a>
+      <a href="#/kurallar" data-r="/kurallar">Kurallar</a>
+      <a href="#/vip" data-r="/vip">VIP</a>
+    </nav>
+    <div class="hesap-btn" id="hesapBtn">
+      <a class="dugme ikincil" href="#/giris">Giriş yap</a>
+      <a class="dugme" href="#/kayit">Kayıt ol</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= ANA SAYFA ================= -->
+<section class="sayfa" data-sayfa="/">
+  <div class="hero">
+    <div class="kap">
+      <h1><span class="blok-yazi" style="display:block">SEZAN</span><span class="alt-yazi" style="display:block">SMP</span></h1>
+      <p class="giris">Hayatta kal, adanı büyüt, spawner'larınla servet kur. Sitede hesabını aç, aynı şifreyle oyuna gir.</p>
+      <div class="bilet">
+        <div class="bilgi"><small>Sunucu adresi</small><strong id="adres">91.197.6.134:22396</strong></div>
+        <button type="button" onclick="kopyala()">Kopyala</button>
+      </div>
+      <div class="durum"><span class="nokta" id="nokta"></span><span id="durumYazi">Sunucu durumu kontrol ediliyor…</span></div>
+      <div class="eylem">
+        <a class="dugme" href="#/kayit">Hemen kayıt ol</a>
+        <a class="dugme ikincil" href="#/nasil">Nasıl girilir?</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bolum">
+    <div class="kap">
+      <div class="bolum-bas">
+        <h2>Üç mod, tek hesap</h2>
+        <p>Her modun kendi parası ve envanteri var. SMP'de kazandığın para SMP'de, Spawner'da kazandığın Spawner'da kalır.</p>
+      </div>
+      <div class="modlar">
+        <article class="mod smp">
+          <img src="img/smp.jpg" alt="SMP lobisi" loading="lazy">
+          <div class="yazi">
+            <h3>SMP</h3>
+            <p>Klasik hayatta kalma. Üssünü kur, ticaret yap, PvP'de rakiplerini alt et.</p>
+            <ul><li>PvP açık</li><li>Açık artırma /ah</li><li>Ev ve TPA</li><li>Rastgele ışınlanma</li></ul>
+          </div>
+        </article>
+        <article class="mod sky">
+          <img src="img/skyblock.jpg" alt="Skyblock adası" loading="lazy">
+          <div class="yazi">
+            <h3>Skyblock</h3>
+            <p>Boşlukta küçük bir ada. Jeneratörünü yükselt, cevher çıkar.</p>
+            <ul><li>Maden Adası</li><li>Doğa Adası</li><li>6 seviye jeneratör</li></ul>
+          </div>
+        </article>
+        <article class="mod spw">
+          <img src="img/spawner.jpg" alt="Spawner lobisi" loading="lazy">
+          <div class="yazi">
+            <h3>Spawner</h3>
+            <p>Yaratıkları kes, spawner düşür, birleştirip seviye atlat.</p>
+            <ul><li>Pasif para</li><li>Warden $50/sn</li><li>Seviye 50'ye kadar</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NASIL GİRİLİR ================= -->
+<section class="sayfa" data-sayfa="/nasil">
+  <div class="bolum">
+    <div class="kap">
+      <div class="bolum-bas">
+        <h2>Nasıl girilir?</h2>
+        <p>Üç adımda oyundasın. Orijinal hesap gerekmez, istediğin launcher'la girebilirsin.</p>
+      </div>
+      <div class="adimlar">
+        <div class="adim">
+          <h3>Sitede hesap aç</h3>
+          <p><a href="#/kayit">Kayıt ol</a> sayfasında bir kullanıcı adı ve şifre seç. Oyunda da bu kullanıcı adını kullanacaksın.</p>
+        </div>
+        <div class="adim">
+          <h3>Sunucuyu ekle</h3>
+          <p>Launcher'ında kullanıcı adını aynı yaz, sürüm olarak <span class="kod">1.20.1</span> seç. Çok oyunculu → Sunucu ekle kısmına <span class="kod">91.197.6.134:22396</span> yaz.</p>
+        </div>
+        <div class="adim">
+          <h3>Şifrenle giriş yap</h3>
+          <p>Sunucuya girince sohbete <span class="kod">/login şifren</span> yaz. Sitedeki şifren neyse oyundaki şifren de o.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:28px;max-width:760px">
+        <h3>Sorun mu yaşıyorsun?</h3>
+        <p style="color:var(--soluk);margin:0">Kullanıcı adının sitedekiyle büyük-küçük harf dahil aynı olduğundan emin ol. Şifreni unuttuysan oyunda bir yetkiliye yaz, sıfırlasın. Şifreni hatırlıyorsan <a href="#/giris">giriş yap</a> sayfasından değiştirebilirsin. 1.20.1'den yeni sürümlerle de girebilirsin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KAYIT / GİRİŞ ================= -->
+<section class="sayfa" data-sayfa="/kayit">
+  <div class="form-sayfa">
+    <div class="form-gorsel" aria-hidden="true"></div>
+    <div class="form-alan">
+      <div class="form-kutu">
+        <div class="sekmeler" role="tablist">
+          <button class="aktif" type="button" onclick="location.hash='#/kayit'">Kayıt ol</button>
+          <button type="button" onclick="location.hash='#/giris'">Giriş yap</button>
+        </div>
+        <h2>Hesap oluştur</h2>
+        <p class="aciklama">Buradaki kullanıcı adı ve şifreyle oyuna gireceksin.</p>
+        <form id="kayitForm" autocomplete="on" novalidate>
+          <label for="kAd">Kullanıcı adı</label>
+          <input id="kAd" name="ad" autocomplete="username" maxlength="16" required>
+          <p class="ipucu">3–16 karakter. Harf, rakam ve alt çizgi (_).</p>
+          <label for="kSifre">Şifre</label>
+          <input id="kSifre" name="sifre" type="password" autocomplete="new-password" maxlength="32" required>
+          <p class="ipucu">En az 6 karakter.</p>
+          <label for="kSifre2">Şifre tekrar</label>
+          <input id="kSifre2" type="password" autocomplete="new-password" maxlength="32" required>
+          <input class="tuzak" name="eposta" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="dugme" type="submit">Hesap oluştur</button>
+          <div class="mesaj" id="kayitMesaj" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sayfa" data-sayfa="/giris">
+  <div class="form-sayfa">
+    <div class="form-gorsel" aria-hidden="true"></div>
+    <div class="form-alan">
+      <div class="form-kutu">
+        <div class="sekmeler" role="tablist">
+          <button type="button" onclick="location.hash='#/kayit'">Kayıt ol</button>
+          <button class="aktif" type="button" onclick="location.hash='#/giris'">Giriş yap</button>
+        </div>
+        <h2>Tekrar hoş geldin</h2>
+        <p class="aciklama">Oyundaki kullanıcı adın ve şifrenle giriş yap.</p>
+        <form id="girisForm" novalidate>
+          <label for="gAd">Kullanıcı adı</label>
+          <input id="gAd" autocomplete="username" maxlength="16" required>
+          <label for="gSifre" style="margin-top:12px">Şifre</label>
+          <input id="gSifre" type="password" autocomplete="current-password" maxlength="32" required>
+          <button class="dugme" type="submit" style="margin-top:18px">Giriş yap</button>
+          <div class="mesaj" id="girisMesaj" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HESABIM ================= -->
+<section class="sayfa" data-sayfa="/hesap">
+  <div class="bolum">
+    <div class="kap">
+      <div class="hesap-ust">
+        <img id="hKafa" alt="">
+        <div><h2 id="hAd">Oyuncu</h2><p id="hDurum">Hesap bilgileri</p></div>
+      </div>
+      <div class="iki-sutun">
+        <div class="panel">
+          <h3>Oyuna gir</h3>
+          <p style="color:#cfc8d4">Launcher'ında kullanıcı adını <span class="kod" id="hAd2">-</span> yap, <span class="kod">91.197.6.134:22396</span> adresine bağlan ve <span class="kod">/login şifren</span> yaz.</p>
+          <button class="dugme ikincil" type="button" onclick="cikis()">Çıkış yap</button>
+        </div>
+        <div class="panel">
+          <h3>Şifreni değiştir</h3>
+          <form id="sifreForm" novalidate>
+            <label for="sEski">Mevcut şifre</label>
+            <input id="sEski" type="password" autocomplete="current-password" maxlength="32" required>
+            <label for="sYeni" style="margin-top:12px">Yeni şifre</label>
+            <input id="sYeni" type="password" autocomplete="new-password" maxlength="32" required>
+            <p class="ipucu">En az 6 karakter. Oyundaki şifren de değişir.</p>
+            <button class="dugme" type="submit">Şifreyi değiştir</button>
+            <div class="mesaj" id="sifreMesaj" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KURALLAR ================= -->
+<section class="sayfa" data-sayfa="/kurallar">
+  <div class="bolum">
+    <div class="kap">
+      <div class="bolum-bas"><h2>Kurallar</h2><p>Herkesin keyifle oynayabilmesi için. Kuralı çiğneyen uyarı, susturma ya da ban alır.</p></div>
+      <ol class="kural-liste">
+        <li><strong>Hile yasak</strong><span>X-ray, uçma, killaura, otomatik tıklama ve benzeri her şey. Hile koruması otomatik banlar.</span></li>
+        <li><strong>Küfür ve hakaret yok</strong><span>Sohbette kimseye küfür etme, aşağılama, ırkçılık ya da cinsiyetçilik yapma.</span></li>
+        <li><strong>Reklam yasak</strong><span>Başka sunucuların adresini, linkini ya da Discord'unu paylaşma.</span></li>
+        <li><strong>Dolandırıcılık yok</strong><span>Ticarette sözünü tut. Kandırarak eşya ya da para almak ban sebebidir.</span></li>
+        <li><strong>Hata istismarı yasak</strong><span>Eşya kopyalama gibi bir açık bulursan kullanma, yetkiliye bildir.</span></li>
+        <li><strong>Lag makinesi kurma</strong><span>Sunucuyu kasıtlı olarak yavaşlatan redstone ve yaratık yığınları kaldırılır.</span></li>
+        <li><strong>Savaştan kaçma</strong><span>Savaştayken oyundan çıkarsan ölürsün ve eşyaların yere düşer.</span></li>
+        <li><strong>Hesabını paylaşma</strong><span>Şifreni kimseyle paylaşma. Yetkililer şifreni asla sormaz.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIP ================= -->
+<section class="sayfa" data-sayfa="/vip">
+  <div class="bolum">
+    <div class="kap vip">
+      <div>
+        <h2>VIP ol</h2>
+        <p style="color:var(--soluk);font-size:18px;margin-top:14px;max-width:520px">VIP oyuncular sohbette altın rozetle görünür, ekstra komutlara ve daha fazla ev hakkına sahip olur.</p>
+        <p style="color:var(--soluk);max-width:520px">VIP almak için şimdilik oyunda bir yetkiliyle konuş. Discord sunucumuz açılınca buradan da başvurabileceksin.</p>
+      </div>
+      <div class="vip-kart">
+        <div class="rozet">[VIP]</div>
+        <ul>
+          <li>Sohbette altın <strong>[VIP]</strong> rozeti</li>
+          <li>Tam elmas zırh ve alet seti</li>
+          <li>Başlangıç parası olarak $1.000</li>
+          <li><span class="kod">/workbench</span> ve <span class="kod">/enderchest</span> her yerden</li>
+          <li><span class="kod">/hat</span> ile her bloğu şapka yap</li>
+          <li>5 ev hakkı</li>
+          <li>Günlük ödüllerde VIP bonusu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="kap">
+    <span>© Sezan SMP. Mojang ve Microsoft ile bağlantılı değildir.</span>
+    <span>91.197.6.134:22396</span>
+  </div>
+</footer>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let oturum = null;
+try { oturum = JSON.parse(sessionStorage.getItem('sezan_oturum') || 'null'); } catch (e) {}
+
+function bildir(t){ const b=$('#bildirim'); b.textContent=t; b.classList.add('goster'); clearTimeout(b._z); b._z=setTimeout(()=>b.classList.remove('goster'),2200); }
+function kopyala(){
+  const a=$('#adres').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(()=>bildir('Adres kopyalandı')).catch(()=>{
+    const t=document.createElement('textarea'); t.value=a; document.body.appendChild(t); t.select();
+    try{document.execCommand('copy'); bildir('Adres kopyalandı');}catch(e){bildir(a);} t.remove();
+  });
+}
+
+/* ---------- yönlendirme ---------- */
+function git(){
+  let r=(location.hash||'#/').slice(1)||'/';
+  if(r==='/hesap' && !oturum) r='/giris';
+  if((r==='/giris'||r==='/kayit') && oturum) r='/hesap';
+  if(!document.querySelector(`[data-sayfa="${r}"]`)) r='/';
+  document.querySelectorAll('.sayfa').forEach(s=>s.classList.toggle('acik', s.dataset.sayfa===r));
+  document.querySelectorAll('.menu nav a').forEach(a=>a.classList.toggle('aktif', a.dataset.r===r));
+  $('#menu').classList.remove('acik');
+  if(r==='/hesap') hesapDoldur();
+  window.scrollTo(0,0);
+}
+function menuGuncelle(){
+  $('#hesapBtn').innerHTML = oturum
+    ? `<a class="dugme" href="#/hesap">${oturum.ad}</a>`
+    : `<a class="dugme ikincil" href="#/giris">Giriş yap</a><a class="dugme" href="#/kayit">Kayıt ol</a>`;
+}
+window.addEventListener('hashchange',git);
+
+/* ---------- api ---------- */
+async function api(yol, veri){
+  const r = await fetch('/api/'+yol, veri ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(veri)} : {});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok || j.hata) throw new Error(j.hata || 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.');
+  return j;
+}
+function mesaj(id, t, tur){ const m=$(id); m.textContent=t; m.className='mesaj '+tur; }
+function kilit(form, acik){ const b=form.querySelector('button[type=submit]'); b.disabled=!acik; }
+
+async function durum(){
+  try{
+    const d=await api('durum');
+    $('#nokta').classList.add('acik');
+    $('#durumYazi').textContent = `Sunucu açık, ${d.online}/${d.max} oyuncu çevrimiçi`;
+  }catch(e){
+    $('#nokta').classList.remove('acik');
+    $('#durumYazi').textContent='Sunucu şu an kapalı ya da ulaşılamıyor';
+  }
+}
+
+$('#kayitForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target;
+  const ad=$('#kAd').value.trim(), s1=$('#kSifre').value, s2=$('#kSifre2').value;
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(ad)) return mesaj('#kayitMesaj','Kullanıcı adı 3–16 karakter olmalı ve sadece harf, rakam ya da _ içermeli.','hata');
+  if(s1.length<6) return mesaj('#kayitMesaj','Şifre en az 6 karakter olmalı.','hata');
+  if(s1!==s2) return mesaj('#kayitMesaj','Şifreler aynı değil. İkisini de tekrar yaz.','hata');
+  kilit(f,false);
+  try{
+    await api('kayit',{ad, sifre:s1, eposta:f.eposta.value});
+    mesaj('#kayitMesaj',`Hesabın oluşturuldu! Oyuna "${ad}" kullanıcı adıyla gir ve /login yaz.`,'tamam');
+    const g=await api('giris',{ad, sifre:s1}); oturum={ad:g.ad, jeton:g.jeton, kafa:g.kafa};
+    sessionStorage.setItem('sezan_oturum',JSON.stringify(oturum)); menuGuncelle();
+    setTimeout(()=>location.hash='#/hesap',1400);
+  }catch(err){ mesaj('#kayitMesaj',err.message,'hata'); }
+  kilit(f,true);
+});
+
+$('#girisForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target;
+  const ad=$('#gAd').value.trim(), s=$('#gSifre').value;
+  if(!ad||!s) return mesaj('#girisMesaj','Kullanıcı adını ve şifreni yaz.','hata');
+  kilit(f,false);
+  try{
+    const g=await api('giris',{ad, sifre:s});
+    oturum={ad:g.ad, jeton:g.jeton}; sessionStorage.setItem('sezan_oturum',JSON.stringify(oturum));
+    menuGuncelle(); location.hash='#/hesap';
+  }catch(err){ mesaj('#girisMesaj',err.message,'hata'); }
+  kilit(f,true);
+});
+
+$('#sifreForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target;
+  const eski=$('#sEski').value, yeni=$('#sYeni').value;
+  if(yeni.length<6) return mesaj('#sifreMesaj','Yeni şifre en az 6 karakter olmalı.','hata');
+  kilit(f,false);
+  try{
+    await api('sifre',{jeton:oturum.jeton, eski, yeni});
+    mesaj('#sifreMesaj','Şifren değişti. Oyunda artık yeni şifrenle /login yapacaksın.','tamam'); f.reset();
+  }catch(err){
+    mesaj('#sifreMesaj',err.message,'hata');
+    if(/oturum/i.test(err.message)) cikis();
+  }
+  kilit(f,true);
+});
+
+function hesapDoldur(){
+  $('#hAd').textContent=oturum.ad; $('#hAd2').textContent=oturum.ad;
+  $('#hKafa').src='https://mc-heads.net/avatar/'+encodeURIComponent(oturum.ad)+'/96';
+  api('ben?jeton='+encodeURIComponent(oturum.jeton)).then(b=>{
+    $('#hDurum').textContent = b.online ? 'Şu an oyunda' : 'Şu an oyunda değil';
+  }).catch(()=>{});
+}
+function cikis(){ oturum=null; sessionStorage.removeItem('sezan_oturum'); menuGuncelle(); location.hash='#/giris'; }
+
+menuGuncelle(); git(); durum(); setInterval(durum,30000);
+</script>
+</body>
+</html>
